@@ -47,7 +47,7 @@ Optional native canvas, renderer/Babylon and React peers are unnecessary here.
 
 Required names are `@foss-earth/scenes`, `@foss-earth/images`, `@foss-earth/sphere-image`,
 `@foss-earth/sphere-tiled-cubemap`, `@foss-earth/preview-sheets`, `@foss-earth/sphere-cubemap`,
-`@foss-earth/sphere-equirectangular`, `@foss-earth/ui` (current staging version 0.1.0), `jpeg-js` 0.4.4,
+`@foss-earth/sphere-equirectangular`, `@g-ai/3d-ui` (current staging version 0.1.0), `jpeg-js` 0.4.4,
 `jsdom` 29.1.1, `typescript` 5.9.3, `@types/node` and `undici-types`. Their exact
 archive digests and the remaining transitive version closure are prerequisites,
 not fabricated pins. The accepted CI9e component is installed separately for
@@ -75,7 +75,7 @@ and retain the prior runtime/CLI/declaration negative controls. These added
 mechanisms are source-only and UNRUN. They provide no visual, cross-realm UI,
 storage-quota, native/GPU or real application qualification.
 The mandatory UI archive must include the newly prepared shared cache stylesheet
-through `@foss-earth/ui/styles.css`; the runtime fixture checks that public CSS
+through `@g-ai/3d-ui/styles.css`; the runtime fixture checks that public CSS
 and its imported cache rules stay inside the workspace. This requires current
 checked UI bytes, rather than the earlier frozen foundation artifact.
 `legacy-lifecycle-assertions.json` records every original mixed loadScene test

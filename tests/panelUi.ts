@@ -1,4 +1,4 @@
-import { checkChoice, createChoiceGroup, createHelpTooltip, createIconButton } from "@foss-earth/ui/browser";
+import { checkChoice, createChoiceGroup, createHelpTooltip, createIconButton } from "@g-ai/3d-ui/browser";
 import type { ScenesPanelUi } from "../src/panel.js";
 
 /** UI's choice, action and help factories bound to a test page, as a host binds them to its own. */

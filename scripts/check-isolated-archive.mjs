@@ -11,7 +11,7 @@ assert.ok(args.archives && /^[a-f0-9]{64}$/.test(args["archives-sha256"] ?? ""),
 const closurePath = path.resolve(args.archives), closureBytes = readFileSync(closurePath);
 assert.equal(createHash("sha256").update(closureBytes).digest("hex"), args["archives-sha256"]);
 const closure = JSON.parse(closureBytes); assert.equal(closure.schemaVersion, 1); assert.ok(Array.isArray(closure.packages) && closure.packages.length > 0);
-const required = ["@foss-earth/scenes", "@foss-earth/images", "@foss-earth/sphere-image", "@foss-earth/sphere-tiled-cubemap", "@foss-earth/preview-sheets", "@foss-earth/sphere-cubemap", "@foss-earth/sphere-equirectangular", "@foss-earth/ui", "jpeg-js", "jsdom", "typescript", "@types/node", "undici-types"];
+const required = ["@foss-earth/scenes", "@foss-earth/images", "@foss-earth/sphere-image", "@foss-earth/sphere-tiled-cubemap", "@foss-earth/preview-sheets", "@foss-earth/sphere-cubemap", "@foss-earth/sphere-equirectangular", "@g-ai/3d-ui", "jpeg-js", "jsdom", "typescript", "@types/node", "undici-types"];
 const pins = {}, dependencies = {};
 for (const entry of closure.packages) {
   assert.ok(entry.name && entry.version && entry.archive && /^[a-f0-9]{64}$/.test(entry.sha256 ?? ""), "Every closure package needs name, version, archive and exact sha256");
@@ -25,7 +25,7 @@ for (const entry of closure.packages) {
 }
 for (const name of required) assert.ok(pins[name], `Missing mandatory archive: ${name}`);
 assert.equal(pins.typescript.version, "5.9.3"); assert.equal(pins.jsdom.version, "29.1.1"); assert.equal(pins["jpeg-js"].version, "0.4.4");
-for (const name of required.filter(name => name.startsWith("@foss-earth/"))) assert.equal(pins[name].version, "0.1.0");
+for (const name of required.filter(name => name.startsWith("@foss-earth/") || name.startsWith("@g-ai/"))) assert.equal(pins[name].version, "0.1.0");
 const stamp = new Date().toISOString().replaceAll(/[:.]/g, "-");
 const output = path.resolve(args.out ?? path.join(owner, "build", "installed-consumer", stamp));
 assert.ok(output.startsWith(path.join(owner, "build") + path.sep), "Evidence stays inside this owner's build/");

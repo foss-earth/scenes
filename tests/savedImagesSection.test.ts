@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { MediaStoreSnapshot } from "@foss-earth/images";
-import { createHelpTooltip, createIconButton } from "@foss-earth/ui/browser";
+import { createHelpTooltip, createIconButton } from "@g-ai/3d-ui/browser";
 import { createSavedImagesSection as createInjectedSavedImagesSection, type SavedImagesSectionHandle, type SavedImagesSource } from "../src/browser.js";
 
 // Original assertion bodies use the actual owner factory with explicit host ports.

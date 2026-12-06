@@ -3,7 +3,7 @@
  * all orb previews together, and each image requested on entry. A failed
  * download leaves its diagnostic, and cancelled work leaves no busy bar.
  */
-import type { GameLog, GameLogEntry, GameLogLine } from "@foss-earth/ui";
+import type { GameLog, GameLogEntry, GameLogLine } from "@g-ai/3d-ui";
 import type { SceneProgress } from "./manifest.js";
 import type { SceneStatus } from "./ports.js";
 import type { SceneController } from "./controller.js";

@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { createGameLog as createInjectedGameLog, GAME_LOG_FADE_MS } from "@foss-earth/ui/browser";
-import type { GameLogEntry } from "@foss-earth/ui";
-import { UI_PARAMETERS as FOSS_EARTH_PARAMETERS } from "@foss-earth/ui/settings";
-import { createSettingsRegistry } from "@foss-earth/ui/settings";
+import { createGameLog as createInjectedGameLog, GAME_LOG_FADE_MS } from "@g-ai/3d-ui/browser";
+import type { GameLogEntry } from "@g-ai/3d-ui";
+import { UI_PARAMETERS as FOSS_EARTH_PARAMETERS } from "@g-ai/3d-ui/settings";
+import { createSettingsRegistry } from "@g-ai/3d-ui/settings";
 import type { SceneEntryStatus, SceneFailure, SceneProgress, SceneStatus } from "../src/browser.js";
 // Original invalid-manifest cases supply no scene runtime; no implementation is copied.
 type SceneRuntime = unknown;

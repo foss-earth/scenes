@@ -8,7 +8,7 @@ It works with these repositories, whose public exports a host app uses directly:
 
 - [sphere-image](https://github.com/foss-earth/sphere-image): the image viewer a scene is shown in.
 - [images](https://github.com/foss-earth/images), [preview-sheets](https://github.com/foss-earth/preview-sheets), [sphere-tiled-cubemap](https://github.com/foss-earth/sphere-tiled-cubemap) and [sphere-cubemap](https://github.com/foss-earth/sphere-cubemap): image records, preview sheets and spatial formats. No spatial representation definition or built-in catalogue lives here.
-- [ui](https://github.com/foss-earth/ui): shared panel and settings surface (optional peer).
+- [3d-ui](https://github.com/g-AI-org/3d-ui): shared panel and settings surface (optional peer).
 - The [application](https://github.com/foss-earth/foss-earth.github.io) composes them.
 
 ## Exports
@@ -88,7 +88,7 @@ The app controller loads explicit URLs or registered example IDs, cancels old lo
 - The section inspects once at the start, then on host notifications only while it is connected and its section is open.
 - A clear blocks repeated clear and refresh work and invalidates older inspection results. An older inspection never overwrites a later one.
 - Destroying the section marks it stale, detaches its actions, subscription and element once, and suppresses late inspect or clear results and failures. Cleanup failures are reported together. A clear already submitted to Images continues there, and closing the panel does not undo it.
-- It uses the shared note, action and cache class names, so the host needs the shared cache summary, list and progress styles from `@foss-earth/ui/styles.css`.
+- It uses the shared note, action and cache class names, so the host needs the shared cache summary, list and progress styles from `@g-ai/3d-ui/styles.css`.
 
 ### Scene log
 

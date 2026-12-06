@@ -19,7 +19,7 @@ const hook = registerHooks({ resolve(specifier, context, nextResolve) {
     const actual = realpathSync(fileURLToPath(result.url));
     if (!actual.startsWith(workspace)) throw new Error("OUTSIDE_ISOLATED_WORKSPACE: " + actual);
     if (/[/\\]node_modules[/\\](?:@babylonjs[/\\]core|@foss-earth[/\\]renderer|react(?:-dom)?)(?:[/\\]|$)/.test(actual)) throw new Error("Unrelated runtime peer initialized: " + actual);
-    if (!allowUiRuntime && /[/\\]node_modules[/\\]@foss-earth[/\\]ui(?:[/\\]|$)/.test(actual)) throw new Error("Scene browser import initialized optional UI runtime: " + actual);
+    if (!allowUiRuntime && /[/\\]node_modules[/\\]@g-ai[/\\]3d-ui(?:[/\\]|$)/.test(actual)) throw new Error("Scene browser import initialized optional UI runtime: " + actual);
   }
   return result;
 } });
@@ -96,7 +96,7 @@ try {
 } finally { offDetail(); }
 assert.equal((await loaded.handle.replace({ ...original, version: 2 })).ok, false); assert.equal(loaded.handle.status.active, "courtyard"); assert.deepEqual(disposals, []);
 const page = dom.window.document, controller = browser.createSceneController({ examples: [], baseUrl: validation.baseUrl, load: async () => ({ ok: true, handle: loaded.handle }) }); assert.equal(await controller.load("scene.json"), true);
-const uiBrowser = await import(resolvePublic("@foss-earth/ui/browser"));
+const uiBrowser = await import(resolvePublic("@g-ai/3d-ui/browser"));
 const ui = { choiceGroup: (name, heading, choices, options) => uiBrowser.createChoiceGroup(name, heading, choices, page, options), checkChoice: uiBrowser.checkChoice, iconButton: options => uiBrowser.createIconButton(page, options), helpTooltip: uiBrowser.createHelpTooltip,
   parameterSection({ main }) { return { element: main, destroy() {} }; }, sections(sections) { const element = page.createElement("div"); for (const section of sections) element.append(section.element); return { element, destroy() { element.remove(); } }; } };
 const mounted = panel.createScenesPanel({ document: page, controller, ui }); page.querySelector("main").append(mounted.element); assert.match(mounted.element.textContent, /Garden and courtyard/); mounted.destroy(); controller.destroy(); await controller.whenSettled(); assert.deepEqual(disposals.sort(), ["courtyard", "garden"]); assert.equal(subscribers.size, 0);
@@ -112,8 +112,8 @@ await settleSaved(); assert.deepEqual([...saved.element.querySelectorAll("li spa
 saved.element.querySelector("button").click(); await settleSaved(); assert.match(saved.element.textContent, /0 files of 0 images/); assert.match(saved.element.querySelector("[role=status]").textContent, /^Saved images cleared\./);
 saved.destroy(); saved.destroy(); refreshSaved(); await settleSaved(); assert.equal(savedDetaches, 1); assert.equal(saved.element.isConnected, false);
 // Scene-specific formatting binds the supplied public UI log; TTL authority stays UI-owned.
-const { createGameLog } = await import(resolvePublic("@foss-earth/ui/browser")), { createSettingsRegistry, UI_PARAMETERS } = await import(resolvePublic("@foss-earth/ui/settings"));
-const uiStyles = new URL(resolvePublic("@foss-earth/ui/styles.css")), cacheStyles = new URL("./cacheSection.css", uiStyles);
+const { createGameLog } = await import(resolvePublic("@g-ai/3d-ui/browser")), { createSettingsRegistry, UI_PARAMETERS } = await import(resolvePublic("@g-ai/3d-ui/settings"));
+const uiStyles = new URL(resolvePublic("@g-ai/3d-ui/styles.css")), cacheStyles = new URL("./cacheSection.css", uiStyles);
 for (const url of [uiStyles, cacheStyles]) assert.ok(realpathSync(fileURLToPath(url)).startsWith(workspace), "UI stylesheet escaped isolated workspace");
 assert.match(readFileSync(uiStyles, "utf8"), /@import\s+["']\.\/cacheSection\.css["']/); assert.match(readFileSync(cacheStyles, "utf8"), /\.foss-earth-map-cache-section/); assert.match(readFileSync(cacheStyles, "utf8"), /\.foss-earth-map-cache__tile/);
 const logSettings = createSettingsRegistry({ storage: null }); logSettings.register(UI_PARAMETERS);

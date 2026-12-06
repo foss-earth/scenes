@@ -84,7 +84,7 @@
     "eslint": "9.39.4",
     "typescript-eslint": "8.59.3",
     "globals": "17.6.0",
-    "@foss-earth/ui": "0.1.0"
+    "@g-ai/3d-ui": "0.1.0"
   },
   "dependencies": {
     "@foss-earth/images": "0.1.0",
@@ -94,10 +94,10 @@
     "@foss-earth/sphere-cubemap": "0.1.0"
   },
   "peerDependencies": {
-    "@foss-earth/ui": "0.1.0"
+    "@g-ai/3d-ui": "0.1.0"
   },
   "peerDependenciesMeta": {
-    "@foss-earth/ui": {
+    "@g-ai/3d-ui": {
       "optional": true
     }
   },

@@ -1,5 +1,5 @@
 import type { MediaStore, MediaStoreSnapshot } from "@foss-earth/images";
-import type { createHelpTooltip, createIconButton } from "@foss-earth/ui/browser";
+import type { createHelpTooltip, createIconButton } from "@g-ai/3d-ui/browser";
 
 export type SavedImagesSource = Pick<MediaStore, "inspect" | "clear">;
 export interface SavedImagesSectionOptions {
