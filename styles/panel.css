@@ -4,7 +4,7 @@
   background: none;
   color: inherit;
   font: inherit;
-  font-size: 12px;
+  font-size: calc(12px * var(--ui-font-scale, 1));
 }
 
 .foss-earth-scene-button:disabled {
@@ -22,13 +22,13 @@
   min-width: 0;
   min-height: 28px;
   box-sizing: border-box;
-  padding: 4px 10px;
+  padding: calc(4px * var(--ui-padding-scale, 1)) calc(10px * var(--ui-padding-scale, 1));
   border: 1px solid rgba(148, 163, 184, 0.32);
   border-radius: 999px;
   background: rgba(15, 23, 42, 0.35);
   color: inherit;
   font: inherit;
-  font-size: 12px;
+  font-size: calc(12px * var(--ui-font-scale, 1));
 }
 
 .foss-earth-scene-card {
@@ -206,13 +206,13 @@
   left: 0;
   pointer-events: none;
   max-width: 14em;
-  padding: 6px 12px;
+  padding: calc(6px * var(--ui-padding-scale, 1)) calc(12px * var(--ui-padding-scale, 1));
   border: 1px solid rgba(255, 255, 255, 0.7);
   border-radius: 999px;
   background: rgba(15, 23, 42, 0.72);
   color: #fff;
   font: inherit;
-  font-size: 13px;
+  font-size: calc(13px * var(--ui-font-scale, 1));
   cursor: pointer;
 }
 
@@ -254,7 +254,7 @@
   flex-wrap: wrap;
   align-items: flex-start;
   gap: 8px;
-  padding: 6px;
+  padding: calc(6px * var(--ui-padding-scale, 1));
   border: 1px solid rgba(148, 163, 184, 0.4);
   border-radius: 10px;
 }
@@ -264,7 +264,7 @@
   flex-basis: 100%;
   align-items: center;
   gap: 6px;
-  font-size: 12px;
+  font-size: calc(12px * var(--ui-font-scale, 1));
 }
 
 .foss-earth-scene-layer.is-drop,
@@ -288,7 +288,7 @@
 }
 
 .foss-earth-scene-stop .foss-earth-choices__heading {
-  font-size: 12px;
+  font-size: calc(12px * var(--ui-font-scale, 1));
 }
 
 :root[data-theme="light"] .foss-earth-scene-entry__mark {
@@ -319,7 +319,7 @@
   max-height: 12em;
   overflow: auto;
   white-space: pre-wrap;
-  font-size: 11px;
+  font-size: calc(11px * var(--ui-font-scale, 1));
 }
 
 /* Shared UI supplies paragraph-grid choices and base control styles. */
