@@ -7,7 +7,7 @@ import { composeScenes, builtInSceneCompositionOwners, type NodeSceneComposition
 // Common owner contract is public from images; the scene root reexports scene types only.
 import type { RepresentationHooks as ImageRepresentationHooks } from "@foss-earth/images";
 import type { MediaStore } from "@foss-earth/images";
-import type { GameLog } from "@g-ai/3d-ui";
+import type { GameLog } from "@g-ai/tabs-ui";
 declare const representations: readonly ImageRepresentationHooks[];
 declare const viewer: SceneViewerPorts;
 declare const world: SceneWorldPorts;
