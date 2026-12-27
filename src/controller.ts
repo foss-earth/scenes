@@ -26,6 +26,14 @@ export interface SceneControllerOptions {
   load(input: string, options: { signal: AbortSignal; onFailure(failure: SceneFailure): void; onProgress(progress: SceneProgress): void }): Promise<LoadSceneResult>;
   signal?: AbortSignal;
   canvas?: HTMLElement;
+  /** Optional host images share map gestures, including when no tour is loaded.
+   * Return a hit only if it wins against the nearest panorama at this point. */
+  mapImages?: {
+    active(): boolean;
+    pick(clientX: number, clientY: number, panorama: string | null): string | null;
+    hover(id: string | null): void;
+    enter(id: string): void;
+  };
   /** Existing input setting in CSS pixels; only needed when a canvas is provided. */
   dragThresholdPx?(): number;
 }
@@ -80,7 +88,20 @@ export function createSceneController(options: SceneControllerOptions): SceneCon
   const presses = new Map<number, { x: number; y: number; moved: boolean }>();
   let multiTouch = false, pointerCursor = false;
   const canvas = options.canvas, originalCursor = canvas?.style.cursor ?? "";
-  const setHover = (id: string | null): void => { current?.hover(id); if (canvas && (id || pointerCursor)) canvas.style.cursor = id ? "pointer" : originalCursor; pointerCursor = id !== null; };
+  const onMap = () => (!current || current.status.phase === "overview") && !options.mapImages?.active();
+  function pick(event: PointerEvent) {
+    if (!onMap()) return null;
+    const { clientX: x, clientY: y } = event;
+    const panorama = current?.pick(x, y)[0] ?? null;
+    const image = options.mapImages?.pick(x, y, panorama);
+    return image ? { image } : panorama ? { panorama } : null;
+  }
+  function setHover(target: ReturnType<typeof pick>): void {
+    current?.hover(target?.panorama ?? null);
+    options.mapImages?.hover(target?.image ?? null);
+    if (canvas && (target || pointerCursor)) canvas.style.cursor = target ? "pointer" : originalCursor;
+    pointerCursor = target !== null;
+  }
   function unload(): void {
     loadCounter += 1; progressOwner = null; pending?.abort(new Error("The scene was unloaded.")); pending = null;
     presses.clear(); multiTouch = false; setHover(null); offStatus?.(); offStatus = null;
@@ -88,18 +109,20 @@ export function createSceneController(options: SceneControllerOptions): SceneCon
     set({ loading: null, errors: [], status: null });
   }
   const onPointerDown = (event: PointerEvent): void => {
-    if (event.pointerType === "mouse" && event.button !== 0 || current && current.status.phase !== "overview") return;
+    if (event.pointerType === "mouse" && event.button !== 0 || !onMap()) return;
     presses.set(event.pointerId, { x: event.clientX, y: event.clientY, moved: false }); if (presses.size > 1) multiTouch = true;
   };
   const onPointerMove = (event: PointerEvent): void => {
     const press = presses.get(event.pointerId), threshold = options.dragThresholdPx?.();
     if (press && (typeof threshold !== "number" || !Number.isFinite(threshold) || threshold < 0 || Math.hypot(event.clientX - press.x, event.clientY - press.y) >= threshold)) press.moved = true;
-    if (event.pointerType !== "touch" && event.buttons === 0) setHover(current?.pick(event.clientX, event.clientY)[0] ?? null);
+    if (event.pointerType !== "touch" && event.buttons === 0) setHover(pick(event));
   };
   const onPointerUp = (event: PointerEvent): void => {
     const press = presses.get(event.pointerId); presses.delete(event.pointerId); const wasMulti = multiTouch; if (!presses.size) multiTouch = false;
-    if (!press || press.moved || wasMulti || !current || current.status.phase !== "overview") return;
-    const [id] = current.pick(event.clientX, event.clientY); if (id) void track(current.enter(id));
+    if (!press || press.moved || wasMulti) return;
+    const target = pick(event);
+    if (target?.image) { setHover(null); options.mapImages?.enter(target.image); }
+    else if (target?.panorama && current) void track(current.enter(target.panorama));
   };
   const onPointerCancel = (event: PointerEvent): void => { presses.delete(event.pointerId); multiTouch = presses.size > 0 && multiTouch; };
   const onPointerLeave = (event: PointerEvent): void => { if (event.pointerType !== "touch") setHover(null); };

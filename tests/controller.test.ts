@@ -38,6 +38,35 @@ describe("one injected app scene controller", () => {
       controller.destroy(); pointer("pointerdown", 1); pointer("pointerup", 1); expect(mounted.enter).toHaveBeenCalledTimes(1);
     } finally { controller.destroy(); dom.window.close(); }
   });
+  it("shares clicks and hover with host photos, with and without a scene, and never enters both", async () => {
+    const dom = new JSDOM("<canvas></canvas>"), canvas = dom.window.document.querySelector("canvas")!, mounted = handle();
+    const mapImages = { active: vi.fn(() => false), pick: vi.fn((): string | null => "flat"), hover: vi.fn(), enter: vi.fn() };
+    const controller = createSceneController({ examples, baseUrl: "https://host.example/", canvas, mapImages, dragThresholdPx: () => 5, load: async () => ({ ok: true, handle: mounted }) });
+    const pointer = (type: string, x = 20, buttons = 0) => canvas.dispatchEvent(Object.assign(new dom.window.Event(type), { pointerId: 1, pointerType: "mouse", clientX: x, clientY: 30, button: 0, buttons }));
+    try {
+      pointer("pointermove");
+      expect(mapImages.hover).toHaveBeenLastCalledWith("flat");
+      expect(canvas.style.cursor).toBe("pointer");
+      pointer("pointerdown"); pointer("pointermove", 40, 1); pointer("pointerup", 40);
+      expect(mapImages.enter).not.toHaveBeenCalled();
+      pointer("pointerdown"); pointer("pointerup");
+      expect(mapImages.enter).toHaveBeenCalledWith("flat");
+      expect(canvas.style.cursor).toBe("");
+      await controller.load("tour", { exampleId: true });
+      pointer("pointerdown"); pointer("pointerup");
+      expect(mapImages.pick).toHaveBeenLastCalledWith(20, 30, "a");
+      expect(mapImages.enter).toHaveBeenCalledTimes(2);
+      expect(mounted.enter).not.toHaveBeenCalled();
+      mapImages.pick.mockReturnValue(null);
+      mapImages.active.mockReturnValue(true);
+      pointer("pointerdown"); pointer("pointerup");
+      expect(mounted.enter).not.toHaveBeenCalled();
+      mapImages.active.mockReturnValue(false);
+      pointer("pointerdown"); pointer("pointerup");
+      expect(mounted.enter).toHaveBeenCalledTimes(1);
+    } finally { controller.destroy(); dom.window.close(); }
+  });
+
   it("rejects duplicate catalogue IDs and unsafe URLs before calling the loader", async () => {
     const loader = vi.fn(); expect(() => createSceneController({ examples: [examples[0], examples[0]], baseUrl: "https://host.example/", load: loader })).toThrow(/unique/);
     const controller = createSceneController({ examples, baseUrl: "https://host.example/", load: loader });
